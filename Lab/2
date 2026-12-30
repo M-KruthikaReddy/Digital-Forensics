@@ -1,0 +1,79 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOhzW/ciMYFiinL9ZyJEn9H",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/M-KruthikaReddy/Digital-Forensics/blob/main/Lab/2\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RL2UGPD_I-RX",
+        "outputId": "0174c329-9ae5-4a6f-c4bf-554d9c03e4b3"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Hash: 8142c02ace480bb6f67b0fad1496bf92a1db684ff908a64248a490a47b8331a1\n",
+            "Current Hash: 8142c02ace480bb6f67b0fad1496bf92a1db684ff908a64248a490a47b8331a1\n",
+            "Chain of Custody Verified: Evidence is unchanged.\n"
+          ]
+        }
+      ],
+      "source": [
+        "import hashlib\n",
+        "\n",
+        "def calculate_hash(filename):\n",
+        "    sha256 = hashlib.sha256()\n",
+        "\n",
+        "    with open(filename, \"rb\") as file:\n",
+        "        for data in iter(lambda: file.read(4096), b\"\"):\n",
+        "            sha256.update(data)\n",
+        "\n",
+        "    return sha256.hexdigest()\n",
+        "\n",
+        "filename = \"evidence.txt\"\n",
+        "\n",
+        "# Original evidence hash\n",
+        "original_hash = calculate_hash(filename)\n",
+        "print(\"Original Hash:\", original_hash)\n",
+        "\n",
+        "# Verify evidence integrity\n",
+        "current_hash = calculate_hash(filename)\n",
+        "print(\"Current Hash:\", current_hash)\n",
+        "\n",
+        "if original_hash == current_hash:\n",
+        "    print(\"Chain of Custody Verified: Evidence is unchanged.\")\n",
+        "else:\n",
+        "    print(\"Warning: Evidence has been modified!\")"
+      ]
+    }
+  ]
+}
