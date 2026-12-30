@@ -1,0 +1,88 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNYeLpGrs9qIqu+26JGlz2g",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/M-KruthikaReddy/Digital-Forensics/blob/main/Lab/1\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RL2UGPD_I-RX",
+        "outputId": "de43bcb7-44a5-464d-a21f-a0ac5bd3df08"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Metadata:\n",
+            "Created: 2026-12-30 08:51:54.905179\n",
+            "Accessed: 2026-12-30 08:51:54.904179\n",
+            "Modified: 2026-12-30 08:51:54.905179\n",
+            "\n",
+            "After Modification:\n",
+            "Created: 2026-12-30 08:51:56.907384\n",
+            "Accessed: 2026-12-30 08:51:54.904179\n",
+            "Modified: 2026-12-30 08:51:56.907384\n",
+            "\n",
+            "Locard's Exchange Principle Demonstrated!\n"
+          ]
+        }
+      ],
+      "source": [
+        "import os\n",
+        "import time\n",
+        "from datetime import datetime\n",
+        "\n",
+        "filename = \"evidence.txt\"\n",
+        "\n",
+        "with open(filename, \"w\") as f:\n",
+        "    f.write(\"Original evidence\")\n",
+        "\n",
+        "def show_metadata():\n",
+        "    data = os.stat(filename)\n",
+        "    print(\"Created:\", datetime.fromtimestamp(data.st_ctime))\n",
+        "    print(\"Accessed:\", datetime.fromtimestamp(data.st_atime))\n",
+        "    print(\"Modified:\", datetime.fromtimestamp(data.st_mtime))\n",
+        "\n",
+        "print(\"Original Metadata:\")\n",
+        "show_metadata()\n",
+        "\n",
+        "time.sleep(2)\n",
+        "with open(filename, \"a\") as f:\n",
+        "    f.write(\"\\nNew data added\")\n",
+        "\n",
+        "print(\"\\nAfter Modification:\")\n",
+        "show_metadata()\n",
+        "\n",
+        "print(\"\\nLocard's Exchange Principle Demonstrated!\")"
+      ]
+    }
+  ]
+}
