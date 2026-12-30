@@ -1,0 +1,70 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyNAHNKID9pW+fK1z8P6ZmZ+",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/M-KruthikaReddy/Digital-Forensics/blob/main/Lab/3\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 3,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "RL2UGPD_I-RX",
+        "outputId": "d47978eb-7e82-4983-a8dc-a365cf79ed29"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter sender email: unknown@gmail.com\n",
+            "Enter email subject: Urgent prize verification\n",
+            "Enter email body: Click here to verify your password and OTP.\n",
+            "Warning: Phishing Email Detected!\n"
+          ]
+        }
+      ],
+      "source": [
+        "sender = input(\"Enter sender email: \")\n",
+        "subject = input(\"Enter email subject: \")\n",
+        "body = input(\"Enter email body: \")\n",
+        "score = 0\n",
+        "if any(word in sender.lower() for word in [\"unknown\", \"fake\", \"verify\"]):\n",
+        "    score += 1\n",
+        "if any(word in subject.lower() for word in [\"urgent\", \"win\", \"prize\", \"verify\"]):\n",
+        "    score += 1\n",
+        "if any(word in body.lower() for word in [\"password\", \"click here\", \"bank\", \"otp\"]):\n",
+        "    score += 1\n",
+        "\n",
+        "if score >= 2:\n",
+        "    print(\"Warning: Phishing Email Detected!\")\n",
+        "else:\n",
+        "    print(\"Email appears safe, but verify the sender.\")"
+      ]
+    }
+  ]
+}
